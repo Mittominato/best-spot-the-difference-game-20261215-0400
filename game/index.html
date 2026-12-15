@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Twins — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brandMark" aria-hidden="true"><span class="lampDot"></span><span class="lampDot twin"></span></div>
+      <div>
+        <h1>Lantern Twins</h1>
+        <p id="tagline">Two pictures. A handful of lies. Find every one.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-live="polite">
+      <div class="hudBox remainingBox"><span class="hudLabel">REMAINING</span><span id="hudRemaining" class="hudBig">8</span></div>
+      <div class="hudBox"><span class="hudLabel">FOUND</span><span id="hudFound">0 / 8</span></div>
+      <div class="hudBox"><span class="hudLabel">TIME</span><span id="hudTime">0:00</span></div>
+      <div class="hudBox"><span class="hudLabel">SCORE</span><span id="hudScore">0</span></div>
+      <div class="hudBox"><span class="hudLabel">STREAK</span><span id="hudStreak">×0</span></div>
+      <div class="hudBox"><span class="hudLabel">MISTAKES</span><span id="hudMistakes">♥♥♥♥♥</span></div>
+    </div>
+  </header>
+
+  <section id="controls">
+    <nav id="levelTabs" aria-label="Levels"></nav>
+    <div id="difficulty" role="group" aria-label="Difficulty">
+      <button type="button" data-diff="easy">Easy · 5</button>
+      <button type="button" data-diff="normal" class="active">Normal · 8</button>
+      <button type="button" data-diff="hard">Hard · 10</button>
+    </div>
+    <div id="tools">
+      <button type="button" id="hintBtn" title="Hint (H)">💡 Hint <span id="hintCount">3</span></button>
+      <button type="button" id="lensBtn" title="Magnifier lens (M)">🔍 Lens</button>
+      <button type="button" id="pauseBtn" title="Pause (P)">⏸ Pause</button>
+      <button type="button" id="restartBtn" title="Restart level (R)">↻ Restart</button>
+      <button type="button" id="soundBtn" title="Sound on/off">🔊</button>
+      <button type="button" id="helpBtn" title="How to play (?)">? Help</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panelWrap" id="wrapA">
+      <figcaption><span class="panelTag">PICTURE A</span><span class="panelName" id="nameA"></span></figcaption>
+      <canvas id="panelA" width="600" height="470" tabindex="0" aria-label="Left picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="vsBadge">VS</span><span id="dividerDots"></span></div>
+    <figure class="panelWrap" id="wrapB">
+      <figcaption><span class="panelTag alt">PICTURE B</span><span class="panelName" id="nameB"></span></figcaption>
+      <canvas id="panelB" width="600" height="470" tabindex="0" aria-label="Right picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="progressBar">
+    <div id="foundPips" aria-label="Differences found"></div>
+    <p id="statusLine">Click either picture where the twins disagree. Wrong clicks cost a heart.</p>
+    <p id="keysLine">Arrows move the crosshair · Enter marks · H hint · M lens · P pause · R restart · 1–3 level</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard" role="dialog" aria-modal="true">
+      <div id="overlayBody"></div>
+      <div id="overlayButtons"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
